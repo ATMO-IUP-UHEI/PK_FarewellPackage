@@ -181,11 +181,12 @@ if __name__ == "__main__":
     dir_path='/mnt/data/users/eschoema/TM5Inversion/3h_fluxes/three_hourly_flux/RemoTeC+IS (lo)/apri/'
     # path to save 3hrly weakly mean scaling
     scaling_path=f'/home/pkuehn/data/TM5Inversion/weekly_mean_prior_scaling_RemoTeC+IS.nc'
-    #get_scaling_factors(flexpart_region, start_date, end_date, dir_path, scaling_path)
+    get_scaling_factors(flexpart_region, start_date, end_date, dir_path, scaling_path)
     # path to save hourly interpolated scaling factors
     spath="/home/pkuehn/data/TM5Inversion/high_res_total_scaling_RemoTeC+IS.nc"
-    #interpolate_total_scaling(scaling_path, spath)
+    interpolate_total_scaling(scaling_path, spath)
     
+    '''
     # get cut molefraction fields
     # TODO check which are bias corected
     Dtypes=['RemoTeC+IS', 'ACOS+IS', 'IS']  # 'RemoTeC+IS', 'ACOS+IS', 'IS', 'RemoTeC+IS-land_ocean_bc'
@@ -206,4 +207,4 @@ if __name__ == "__main__":
     for date in pd.date_range(start_date, end_date):
         filepath=path+f"{date.strftime('%Y')}/{date.strftime('%m')}/mix_{date.strftime('%Y%m%d')}.nc4"
         CutAndGetPressuresTM5mix(filepath,[Lat_min, Lat_max, Long_min,Long_max], spath, date.strftime('%Y%m%d'))
-    
+'''    
