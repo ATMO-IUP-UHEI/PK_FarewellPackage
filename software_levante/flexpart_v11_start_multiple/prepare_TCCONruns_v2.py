@@ -12,7 +12,7 @@ import xarray as xr
 
 ###################################################
 # run this script e.g. with 
-# python prepare_TCCONruns.py --config_path configs/options_config_TCCON.yaml
+# python prepare_TCCONruns_v2.py --config_path configs/options_config_TCCON.yaml
 ###################################################
 
 @click.command()
