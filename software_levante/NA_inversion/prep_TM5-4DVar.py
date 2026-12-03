@@ -177,6 +177,7 @@ if __name__ == "__main__":
     # read data for entire period
     start_date=dt.date(2020,9,1)
     end_date=dt.date(2022,3,31)
+    '''
     # path to 3hrly prior data
     dir_path='/mnt/data/users/eschoema/TM5Inversion/3h_fluxes/three_hourly_flux/RemoTeC+IS (lo)/apri/'
     # path to save 3hrly weakly mean scaling
@@ -185,10 +186,10 @@ if __name__ == "__main__":
     # path to save hourly interpolated scaling factors
     spath="/home/pkuehn/data/TM5Inversion/high_res_total_scaling_RemoTeC+IS.nc"
     #interpolate_total_scaling(scaling_path, spath)
-    
+    '''
     # get cut molefraction fields
     # TODO check which are bias corected
-    Dtypes=['RemoTeC+IS', 'ACOS+IS', 'IS']  # 'RemoTeC+IS', 'ACOS+IS', 'IS', 'RemoTeC+IS-land_ocean_bc'
+    Dtypes=['RemoTeC+IS']  # 'RemoTeC+IS', 'ACOS+IS', 'IS', 'RemoTeC+IS-land_ocean_bc'
     # (old) flexpart_region=[6,62,-140,-56]       # lat_min, lat_max, lon_min, lon_max
     # box region, extend two grid cells around, 2x3° grid
     Lat_min,Lat_max=2,66
