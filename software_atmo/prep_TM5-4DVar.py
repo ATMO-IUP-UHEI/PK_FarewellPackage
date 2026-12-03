@@ -85,6 +85,7 @@ def get_scaling_factors(flexpart_region, start_date, end_date, dir_path, spath):
         data[col]=data[col].assign_attrs(description='mean weekly flux')
     # get scaling of biospheric flux 
     data['nee_mean']=data.nee.mean(dim='time').assign_attrs(description='daily mean of weekly flux', units='gC/m^2/day')
+    data['nee_amplitude']=(data.nee-data.nee_mean).assign_attrs(description='hourly amplitude of nee flux', units='gC/m^2/day')
     # if mno nee flux, would divide by zero, so set scaling factor to zero 
     data['scaling_bio'] = xr.where(data.nee_mean != 0,data.nee / data.nee_mean,0).assign_attrs(description='scaling of nee fluxes, nee/nee_weekly_mean', units='[]')
     # data['scaling_bio']=(data.nee/data.nee_mean).assign_attrs(description='scalling of nee fluxes, nee/nee_weekly_mean', units='[]')
@@ -117,7 +118,10 @@ def interpolate_total_scaling(path, spath):
     # 4. Create new finer time grid (hourly, 0.5 to 23.5, but allow for 24+ values)
     new_time = np.arange(1.5, 25.5, 1.0)  # 1-hour steps
     # 5. Interpolate
-    data_interp = data_interp[['scaling_total']].interp(time=new_time, method='linear')
+    
+    #data_interp = data_interp[['scaling_total']].interp(time=new_time, method='linear')    # scaling factor
+    data_interp = data_interp[['nee_amplitude']].interp(time=new_time, method='linear')     # additive amplitude
+
     # 6. Modulo time back into [0, 24)
     data_interp = data_interp.assign_coords(time=(data_interp.time % 24)).sortby('time')
 
