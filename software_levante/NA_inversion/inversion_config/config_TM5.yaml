@@ -15,7 +15,7 @@ gosat_meas_err_list: [2]
 insitu_meas_err_list: [3]
 
 # list of footprints
-f_list: ['spec001_mr']   # 'spec001_mr' for unscaled footprints
+f_list: ['spec001_mr']   # 'spec001_mr' for no diurnal/additive diurnal; 'spec001_mr_scaled' for scaled diurnal cycle
 
 footprints_subdirectory: "/prep_footprints_TM5_3_years_flexpart_region/diurnal_amplitude_weekly/"    # subdirectory in output_dir/insitu or output_dir/RemoTeCv240 directory where weekly footprint files are saved
 inversion_subdirectory: "/inversions_new/TM5_3_years/"
